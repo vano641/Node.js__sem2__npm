@@ -1,16 +1,15 @@
-// Задание №2
-// 1. Необходимо вынести функцию .calculateResultSum() в отдельный
-//    файл(calculateResultSum), импортировать её в основной файл и использовать.
-// 2. Также необходимо вынести запуск скрипта в скрипты запуска NPM,
-//    для того, чтобы можно было запускать скрипт с помощью команды
-//    npm run start.
-// В файле package.json 
-// "scripts": {
-//     "start": "node ./index.js" или node index.js
-//   },
+// Задание №3
+// - Найти библиотеку (https://www.npmjs.com/package/colors), которая поможет окрасить текст в терминале
+// - Применить возможности библиотеки и окрасить сообщение о стоимости
+// покупок красным, если стоимость больше 50 рублей и зеленым, если
+// стоимость менее 50 рублей
 
 const {calculateResultSum} = require('./calculateResultSum'); // переиспользуем функцию
-
+const colorTerminal = require('colors');
 
 const total = calculateResultSum([12.1, 32.2, 43.1], 0.9);
-console.log('Общая стоимость покупок: ' + total + ' рублей'); // Получаем 78.66 рублей
+console.log('Общая стоимость покупок: '.green + colorTerminal.red.underline(total) + colorTerminal.rainbow(' рублей'));
+
+// выполнение через тернарный оператор т.к условие или/или
+const result = total < 50 ? (`${total}`.red) : (`${total}`.green); 
+console.log(result);
